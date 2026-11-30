@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>근로소득세 계산기 · 세 가구 비교</title>
+  <meta name="description" content="한국 근로소득세를 세 가상 가구로 비교하며 배우는 PBL 수업용 계산기 / A PBL calculator for learning Korea's wage income tax by comparing three hypothetical households">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <p class="kicker">
+          <span data-lang="ko">PBL 수업 활동 · 2025년 귀속 근로소득 기준 (2026년 신고)</span>
+          <span data-lang="en">PBL class activity · Wage income earned in 2025 (filed in 2026)</span>
+        </p>
+        <div class="lang-switch" role="group" aria-label="Language / 언어">
+          <button type="button" data-set-lang="ko" lang="ko">한국어</button>
+          <button type="button" data-set-lang="en" lang="en">English</button>
+        </div>
+      </div>
+      <h1>
+        <span data-lang="ko">근로소득세 계산기: 세 가구 비교</span>
+        <span data-lang="en">Korean Wage Income Tax Calculator: Three Households</span>
+      </h1>
+      <p class="lede">
+        <span data-lang="ko">가상의 세 가구가 각각 세금을 얼마나, 왜 내는지 단계별로 비교해 봅니다.
+          아래 입력값을 바꾸면 모든 결과가 바로 다시 계산됩니다.</span>
+        <span data-lang="en">Compare, step by step, how much income tax three hypothetical households pay and why.
+          Change any input below and every result is recalculated at once.</span>
+      </p>
+      <p class="note">
+        <span data-lang="ko">💡 한국 소득세는 <b>개인 단위</b>로 과세합니다. 각 가구에서 계산 대상은 <b>근로소득자 1명</b>이고, 가족은 공제를 통해 반영됩니다.</span>
+        <span data-lang="en">💡 Korea taxes <b>individuals</b>, not households. Each household's calculation is for <b>one wage earner</b>; the family is reflected through deductions and credits.
+          Amounts are entered in units of <b>10,000 won (만원)</b>.</span>
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2><span>1</span><b data-lang="ko">가구 정보 입력</b><b data-lang="en">Household inputs</b></h2>
+      <div class="card set-pick">
+        <label for="setSel"><b data-lang="ko">비교 세트 선택</b><b data-lang="en">Choose a comparison set</b></label>
+        <select id="setSel"></select>
+        <p id="setInfo"></p>
+      </div>
+      <div id="forms" class="grid3"></div>
+    </section>
+
+    <section>
+      <h2><span>2</span><b data-lang="ko">한눈에 보기</b><b data-lang="en">At a glance</b></h2>
+      <div id="summary" class="grid3"></div>
+      <div class="card bars-card">
+        <h3><span data-lang="ko">연봉은 어디로 갈까?</span><span data-lang="en">Where does the salary go?</span></h3>
+        <div id="bars"></div>
+        <div class="legend">
+          <span><i class="keep"></i><b data-lang="ko">실수령액</b><b data-lang="en">Take-home pay</b></span>
+          <span><i class="ins"></i><b data-lang="ko">4대보험 (근로자 부담)</b><b data-lang="en">Social insurance (employee share)</b></span>
+          <span><i class="tax"></i><b data-lang="ko">소득세 + 지방소득세</b><b data-lang="en">Income tax + local income tax</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span>3</span><b data-lang="ko">단계별 계산 비교</b><b data-lang="en">Step-by-step comparison</b></h2>
+      <p class="sub">
+        <span data-lang="ko">총급여 → 근로소득금액 → 과세표준 → 산출세액 → 결정세액 순서로 계산합니다.</span>
+        <span data-lang="en">The tax is computed in this order: gross pay → wage and salary income → tax base → computed tax → final tax.</span>
+      </p>
+      <div class="table-wrap"><table id="steps"></table></div>
+    </section>
+
+    <section>
+      <h2><span>4</span><b data-lang="ko">누진세율 구간 살펴보기</b><b data-lang="en">Tax brackets</b></h2>
+      <p class="sub">
+        <span data-lang="ko">과세표준이 구간별로 나뉘어 각기 다른 세율로 과세됩니다. 소득 전체에 최고세율이 붙는 것이 아닙니다.
+          진하게 표시된 칸이 각 가구의 <b>한계세율 구간</b>입니다.</span>
+        <span data-lang="en">The tax base is split into brackets, and each slice is taxed at its own rate; the top rate does not apply to all income.
+          The bold cell is each household's <b>marginal rate bracket</b>.</span>
+      </p>
+      <div class="table-wrap"><table id="brackets"></table></div>
+    </section>
+
+    <section>
+      <h2><span>5</span><b data-lang="ko">토론 질문</b><b data-lang="en">Discussion questions</b></h2>
+      <ol class="questions" data-lang="ko">
+        <li>세 가구의 <b>실효세율</b>과 <b>한계세율</b>은 왜 다를까요? 두 세율의 차이를 설명해 보세요.</li>
+        <li>가구 C의 연봉은 가구 A의 약 4배입니다. 세금도 4배일까요? 그 이유는 무엇일까요?</li>
+        <li>가구 B의 <b>배우자 공제</b>를 체크하면 세금이 얼마나 줄어드나요? 맞벌이 가구는 왜 이 공제를 받지 못할까요?</li>
+        <li>소득공제(과세표준을 줄임)와 세액공제(세금을 직접 줄임) 중 고소득자에게 더 유리한 것은 무엇일까요? 표 ②, ③을 근거로 설명하세요.</li>
+        <li>각 가구의 '연봉 100만원 인상 시 추가 세금'을 비교해 보세요. 가장 큰 가구는 어디이고, 그 이유는 무엇인가요?</li>
+        <li>외국인 근로자는 공제 없이 총급여의 19% 단일세율을 선택할 수 있습니다 (안내서 p.147). 세 가구 중 단일세율이 유리한 가구가 있나요? 소득이 얼마일 때부터 유리해질까요?</li>
+        <li>여러분이 정책 입안자라면 어떤 공제를 늘리거나 줄이겠습니까? 세 가구에 미치는 영향을 계산기로 확인해 보세요.</li>
+      </ol>
+      <ol class="questions" data-lang="en">
+        <li>Why do the three households' <b>effective rates</b> differ from their <b>marginal rates</b>? Explain the difference between the two.</li>
+        <li>Household C's salary is about four times household A's. Is its tax also four times as large? Why or why not?</li>
+        <li>How much does household B's tax fall if you tick the <b>spouse deduction</b>? Why can't dual-earner couples claim it?</li>
+        <li>Which favors high earners more: an income deduction (which lowers the tax base) or a tax credit (which lowers the tax directly)? Use sections ② and ③ of the table to explain.</li>
+        <li>Compare each household's "extra tax if salary rises by 1 million won". Which is largest, and why?</li>
+        <li>Foreign employees may elect a flat 19% rate on gross pay with no deductions (guide p.147). Would it benefit any of the three households? From what income does it start to pay off?</li>
+        <li>If you were a policymaker, which deductions would you expand or cut? Check the effects on the three households with the calculator.</li>
+      </ol>
+    </section>
+
+    <section>
+      <details class="card">
+        <summary><span data-lang="ko">계산 기준과 단순화 가정</span><span data-lang="en">Rules and simplifying assumptions</span></summary>
+        <ul class="fine" data-lang="ko">
+          <li>2025년 귀속 근로소득 기준의 <b>교육용 단순화 모델</b>입니다. 실제 신고에는 국세청 홈택스를 이용하세요.</li>
+          <li>출처: 국세청 「Individual Income Tax and Benefit Guide for Foreigners 2026」. 계산표의 p.xxx는 이 안내서의 쪽수입니다.</li>
+          <li>세율: 6%~45% 8단계 누진세율 (p.245). 지방소득세는 결정세액의 10%입니다.</li>
+          <li>4대보험(근로자 부담)은 안내서에 없어 2025년 고시 요율을 썼습니다: 국민연금 4.5% (기준소득월액 상한 1~6월 617만원, 7~12월 637만원), 건강보험 3.545%, 장기요양 = 건강보험료의 12.95%, 고용보험 0.9%.</li>
+          <li>신용카드 등 공제: 총급여 25%를 신용카드 → 체크·현금·문화 → 전통시장·대중교통 순으로 채운 뒤 공제합니다. 기본한도(300만/250만원)를 넘는 금액은 전통시장·대중교통·문화 공제분 범위에서 추가한도(300만/200만원)까지 인정합니다 (p.241~243).</li>
+          <li>특별세액공제 (p.259~261): 보험료 12%(100만원 한도), 의료비 15%(총급여 3% 초과분, 그 외 가족 700만원 한도), 교육비 15%(자녀 1인당 300만원 한도), 기부금 15%(1천만원 초과분 30%). 합계가 13만원보다 작으면 항목별 공제를 신청하지 않고 표준세액공제 13만원을 받는 것으로 계산합니다 (p.263). 주택자금 특별소득공제를 받으면 표준세액공제를 받을 수 없지만, 이 계산기에는 주택자금 공제가 없습니다.</li>
+          <li>혼인세액공제: 안내서 p.247 요약표에는 55만원으로 나오지만 본문(p.27, p.265)과 법 개정 요약은 50만원이므로 50만원을 적용했습니다.</li>
+          <li>생략한 항목: 주택자금(전세대출·주택담보대출 이자)·월세 공제, 장애인 전용보험 15%, 난임·미숙아 의료비 우대율, 대학생 교육비 900만원 한도, 정치·고향사랑 기부금, 세액공제 항목별 적용 순서, 외국인 기술자 감면 등.</li>
+          <li>모든 가구와 인물은 가상입니다.</li>
+        </ul>
+        <ul class="fine" data-lang="en">
+          <li>This is a <b>simplified teaching model</b> of the tax on wage income earned in 2025. For an actual return, use the National Tax Service's Hometax.</li>
+          <li>Source: National Tax Service, <i>Individual Income Tax and Benefit Guide for Foreigners 2026</i>. "p.xxx" in the tables refers to pages of this guide.</li>
+          <li>Rates: eight progressive brackets from 6% to 45% (p.245). Local income tax is 10% of the final tax.</li>
+          <li>Social insurance (employee share) is not in the guide, so 2025 official rates are used: National Pension 4.5% (monthly earnings cap 6.17 million won Jan–Jun, 6.37 million won Jul–Dec), health insurance 3.545%, long-term care = 12.95% of the health premium, employment insurance 0.9%.</li>
+          <li>Card deduction: the threshold of 25% of gross pay is filled first by credit card spending, then debit/cash/culture, then traditional markets/public transport; only spending above it is deductible. Above the basic limit (3.0/2.5 million won), an additional limit (3.0/2.0 million won) applies to the market, transport and culture portions (pp.241–243).</li>
+          <li>Special tax credits (pp.259–261): insurance 12% (premiums up to 1 million won), medical 15% (amount above 3% of gross pay; 7 million won cap for other family members), education 15% (3 million won per child), donations 15% (30% above 10 million won). If their total is below 130,000 won, the standard tax credit of 130,000 won is used instead (p.263). Claiming the special deduction for housing funds rules out the standard credit, but this calculator has no housing fund deduction.</li>
+          <li>Marriage tax credit: the summary table on p.247 of the guide says 550,000 won, but the main text (pp.27, 265) and the summary of amendments say 500,000 won, which is used here.</li>
+          <li>Omitted: housing fund (lease loan and mortgage interest) and monthly rent deductions, the 15% credit for insurance for the disabled, higher medical rates for infertility and premature babies, the 9 million won limit for university tuition, political and hometown-love donations, the order in which credits apply, the reduction for foreign engineers, and others.</li>
+          <li>All households and people are fictional.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span data-lang="ko">세법 상수는 <code>app.js</code> 맨 위 <code>LAW</code> 블록에서 수정할 수 있습니다. 수업별 링크: <code>?lang=ko</code> · <code>?lang=en</code></span>
+    <span data-lang="en">Tax constants can be edited in the <code>LAW</code> block at the top of <code>app.js</code>. Class links: <code>?lang=en</code> · <code>?lang=ko</code></span>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
