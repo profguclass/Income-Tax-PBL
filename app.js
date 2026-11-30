@@ -569,6 +569,7 @@ function setLang(lang, save) {
   document.title = L(TITLE);
   document.querySelectorAll('[data-set-lang]').forEach((b) =>
     b.setAttribute('aria-pressed', String(b.dataset.setLang === LANG)));
+  document.querySelectorAll('[data-keep-lang]').forEach((a) => { a.href = a.getAttribute('href').split('?')[0] + '?lang=' + LANG; });
   if (save) {
     try { localStorage.setItem('taxpbl-lang', LANG); } catch (e) { /* 저장 불가 시 무시 */ }
     try { const u = new URL(location.href); u.searchParams.set('lang', LANG); history.replaceState(null, '', u); } catch (e) { /* ignore */ }

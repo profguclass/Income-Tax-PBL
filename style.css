@@ -100,3 +100,15 @@ h2 b, .legend b { font-weight: inherit; }
 .set-pick { margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .set-pick select { flex: 1 1 240px; font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--text); max-width: 100%; }
 .set-pick p { margin: 0; flex-basis: 100%; color: var(--muted); font-size: 14px; }
+
+/* 학생 안내 페이지 / Student guide page */
+.navlink { color: var(--a); text-decoration: none; font-weight: 600; }
+.navlink:hover { text-decoration: underline; }
+.guide ul, .guide ol { max-width: 820px; padding-left: 22px; }
+.guide li { margin: 6px 0; }
+.guide .steps li { margin: 10px 0; }
+.terms { max-width: 820px; display: grid; grid-template-columns: 11em 1fr; gap: 6px 16px; }
+.terms dt { font-weight: 700; }
+.terms dd { margin: 0; }
+@media (max-width: 600px) { .terms { grid-template-columns: 1fr; } .terms dd { margin-bottom: 8px; } }
+.top-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
